@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de présences</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            max-width: 600px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+        /* Aligne la première colonne (les noms) à gauche */
+        td:first-child, th:first-child {
+            text-align: left;
+            font-weight: bold;
+        }
+        input[type="checkbox"] {
+            transform: scale(1.2); /* Agrandit légèrement les cases */
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Suivi des présences</h2>
+
+    <table>
+        <!-- En-tête du tableau (les dates) -->
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>10/12/2026</th>
+                <th>11/12/2026</th>
+                <th>12/12/2026</th>
+            </tr>
+        </thead>
+
+        <!-- Corps du tableau (les noms et les cases à cocher) -->
+        <tbody>
+            <tr>
+                <td>Alice Martin</td>
+                <td><input type="checkbox" name="alice_10_12"></td>
+                <td><input type="checkbox" name="alice_11_12"></td>
+                <td><input type="checkbox" name="alice_12_12"></td>
+            </tr>
+            <tr>
+                <td>Lucas Bernard</td>
+                <td><input type="checkbox" name="lucas_10_12"></td>
+                <td><input type="checkbox" name="lucas_11_12"></td>
+                <td><input type="checkbox" name="lucas_12_12"></td>
+            </tr>
+            <tr>
+                <td>Chloé Dubois</td>
+                <td><input type="checkbox" name="chloe_10_12"></td>
+                <td><input type="checkbox" name="chloe_11_12"></td>
+                <td><input type="checkbox" name="chloe_12_12"></td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>
