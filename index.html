@@ -57,11 +57,11 @@
 
   // 1. Sauvegarder dans Firebase à chaque clic sur une case
   checkboxes.forEach((checkbox, index) => {
-    // Utilise l'id de la case (ou son numéro d'ordre si elle n'a pas d'id)
     const key = checkbox.id || `case_${index}`;
 
     checkbox.addEventListener("change", () => {
-      setDoc(docRef, { [key]: checkbox.checked }, { merge: true });
+      setDoc(docRef, { [key]: checkbox.checked }, { merge: true })
+        .catch((error) => console.error("Erreur de sauvegarde Firebase :", error));
     });
   });
 
@@ -76,6 +76,8 @@
         }
       });
     }
+  }, (error) => {
+    console.error("Erreur de lecture Firebase :", error);
   });
 </script>
 
