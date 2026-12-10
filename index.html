@@ -82,36 +82,37 @@
     measurementId: "G-BKQ86SCMT8"
   };
 
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const docRef = doc(db, "avffauteuils", "etat_cases");
 
-      const app = initializeApp(firebaseConfig);
-      const db = getFirestore(app);
-      const docRef = doc(db, "avffauteuils", "etat_cases");
+  const checkboxes = document.querySelectorAll('input[type="checkbox"]');
 
-      const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+  checkboxes.forEach((checkbox, index) => {
+    const key = checkbox.name || checkbox.id || `case_${index}`;
 
+    checkbox.addEventListener("change", () => {
+      setDoc(docRef, { [key]: checkbox.checked }, { merge: true })
+        .catch((error) => console.error("Erreur sauvegarde :", error));
+    });
+  });
+
+  onSnapshot(docRef, (docSnap) => {
+    if (docSnap.exists()) {
+      const data = docSnap.data();
       checkboxes.forEach((checkbox, index) => {
         const key = checkbox.name || checkbox.id || `case_${index}`;
-
-        checkbox.addEventListener("change", () => {
-          setDoc(docRef, { [key]: checkbox.checked }, { merge: true })
-            .catch((error) => console.error("Erreur de sauvegarde Firebase :", error));
-        });
-      });
-
-      onSnapshot(docRef, (docSnap) => {
-        if (docSnap.exists()) {
-          const data = docSnap.data();
-          checkboxes.forEach((checkbox, index) => {
-            const key = checkbox.name || checkbox.id || `case_${index}`;
-            if (data[key] !== undefined) {
-              checkbox.checked = data[key];
-            }
-          });
+        if (data[key] !== undefined) {
+          checkbox.checked = data[key];
         }
-      }, (error) => {
-        console.error("Erreur de lecture Firebase :", error);
       });
-    </script>
+    }
+  }, (error) => {
+    console.error("Erreur lecture :", error);
+  });
+</script>
+
+
 
 </body>
 </html>
