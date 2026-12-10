@@ -67,19 +67,21 @@
         </tbody>
     </table>
 
-    <script type="module">
-      import { initializeApp } from "https://gstatic.com";
-      import { getFirestore, doc, setDoc, onSnapshot } from "https://gstatic.com";
+<script type="module">
+  const BASE = "https://gstatic.com";
+  const { initializeApp } = await import(BASE + "firebase-app.js");
+  const { getFirestore, doc, setDoc, onSnapshot } = await import(BASE + "firebase-firestore.js");
 
-      const firebaseConfig = {
-        apiKey: "AIzaSyB0gakRe3_vZarbN9kxCGO2ss1MBwUhszo",
-        authDomain: "https://firebaseapp.com",
-        projectId: "avffauteuils",
-        storageBucket: "avffauteuils.firebasestorage.app",
-        messagingSenderId: "555468604958",
-        appId: "1:555468604958:web:0ffe9db4eb9357e266500f",
-        measurementId: "G-BKQ86SCMT8"
-      };
+  const firebaseConfig = {
+    apiKey: "AIzaSyB0gakRe3_vZarbN9kxCGO2ss1MBwUhszo",
+    authDomain: "https://firebaseapp.com",
+    projectId: "avffauteuils",
+    storageBucket: "avffauteuils.firebasestorage.app",
+    messagingSenderId: "555468604958",
+    appId: "1:555468604958:web:0ffe9db4eb9357e266500f",
+    measurementId: "G-BKQ86SCMT8"
+  };
+
 
       const app = initializeApp(firebaseConfig);
       const db = getFirestore(app);
