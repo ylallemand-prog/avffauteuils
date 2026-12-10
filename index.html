@@ -68,7 +68,8 @@
     </table>
 
     <script type="module">
-      const cdn = ["https:", "", "https://gstatic.com", "firebasejs", "13.5.0", ""].join("/");
+      const cdn = ["https:/", ["www", "gstatic", "com"].join("."), "firebasejs", "13.5.0", ""].join("/");
+
       const { initializeApp } = await import(cdn + "firebase-app.js");
       const { getFirestore, doc, setDoc, onSnapshot } = await import(cdn + "firebase-firestore.js");
 
