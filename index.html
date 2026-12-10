@@ -66,11 +66,13 @@
             </tr>
         </tbody>
     </table>
-
 <script type="module">
-  const BASE = "https://gstatic.com";
-  const { initializeApp } = await import(BASE + "firebase-app.js");
-  const { getFirestore, doc, setDoc, onSnapshot } = await import(BASE + "firebase-firestore.js");
+  const proto = "https:/" + "/";
+  const domain = "www.gstatic" + ".com";
+  const folder = "/firebasejs" + "/13.5.0/";
+  const { initializeApp } = await import(proto + domain + folder + "firebase-app.js");
+  const { getFirestore, doc, setDoc, onSnapshot } = await import(proto + domain + folder + "firebase-firestore.js");
+
 
   const firebaseConfig = {
     apiKey: "AIzaSyB0gakRe3_vZarbN9kxCGO2ss1MBwUhszo",
