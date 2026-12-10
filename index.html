@@ -66,55 +66,52 @@
             </tr>
         </tbody>
     </table>
-<script type="module">
-  const proto = "https:/" + "/";
-  const domain = "www.gstatic" + ".com";
-  const folder = "/firebasejs" + "/13.5.0/";
-  const { initializeApp } = await import(proto + domain + folder + "firebase-app.js");
-  const { getFirestore, doc, setDoc, onSnapshot } = await import(proto + domain + folder + "firebase-firestore.js");
 
+    <script type="module">
+      const cdn = ["https:", "", "https://gstatic.com", "firebasejs", "13.5.0", ""].join("/");
+      const { initializeApp } = await import(cdn + "firebase-app.js");
+      const { getFirestore, doc, setDoc, onSnapshot } = await import(cdn + "firebase-firestore.js");
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyB0gakRe3_vZarbN9kxCGO2ss1MBwUhszo",
-    authDomain: "https://firebaseapp.com",
-    projectId: "avffauteuils",
-    storageBucket: "avffauteuils.firebasestorage.app",
-    messagingSenderId: "555468604958",
-    appId: "1:555468604958:web:0ffe9db4eb9357e266500f",
-    measurementId: "G-BKQ86SCMT8"
-  };
+      const firebaseConfig = {
+        apiKey: "AIzaSyB0gakRe3_vZarbN9kxCGO2ss1MBwUhszo",
+        authDomain: ["avffauteuils", "firebaseapp", "com"].join("."),
+        projectId: "avffauteuils",
+        storageBucket: ["avffauteuils", "firebasestorage", "app"].join("."),
+        messagingSenderId: "555468604958",
+        appId: "1:555468604958:web:0ffe9db4eb9357e266500f",
+        measurementId: "G-BKQ86SCMT8"
+      };
 
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-  const docRef = doc(db, "avffauteuils", "etat_cases");
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      const docRef = doc(db, "avffauteuils", "etat_cases");
 
-  const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+      const checkboxes = document.querySelectorAll('input[type="checkbox"]');
 
-  checkboxes.forEach((checkbox, index) => {
-    const key = checkbox.name || checkbox.id || `case_${index}`;
-
-    checkbox.addEventListener("change", () => {
-      setDoc(docRef, { [key]: checkbox.checked }, { merge: true })
-        .catch((error) => console.error("Erreur sauvegarde :", error));
-    });
-  });
-
-  onSnapshot(docRef, (docSnap) => {
-    if (docSnap.exists()) {
-      const data = docSnap.data();
       checkboxes.forEach((checkbox, index) => {
         const key = checkbox.name || checkbox.id || `case_${index}`;
-        if (data[key] !== undefined) {
-          checkbox.checked = data[key];
-        }
+
+        checkbox.addEventListener("change", () => {
+          setDoc(docRef, { [key]: checkbox.checked }, { merge: true })
+            .then(() => console.log("Sauvegardé avec succès :", key, checkbox.checked))
+            .catch((error) => console.error("Erreur sauvegarde :", error));
+        });
       });
-    }
-  }, (error) => {
-    console.error("Erreur lecture :", error);
-  });
-</script>
 
-
+      onSnapshot(docRef, (docSnap) => {
+        if (docSnap.exists()) {
+          const data = docSnap.data();
+          checkboxes.forEach((checkbox, index) => {
+            const key = checkbox.name || checkbox.id || `case_${index}`;
+            if (data[key] !== undefined) {
+              checkbox.checked = data[key];
+            }
+          });
+        }
+      }, (error) => {
+        console.error("Erreur lecture :", error);
+      });
+    </script>
 
 </body>
 </html>
