@@ -33,6 +33,53 @@
         }
     </style>
 </head>
+<script type="module">
+  import { initializeApp } from "https://gstatic.com";
+  import { getFirestore, doc, setDoc, onSnapshot } from "https://gstatic.com";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyB0gakRe3_vZarbN9kxCGO2ss1MBwUhszo",
+    authDomain: "https://firebaseapp.com",
+    projectId: "avffauteuils",
+    storageBucket: "avffauteuils.firebasestorage.app",
+    messagingSenderId: "555468604958",
+    appId: "1:555468604958:web:0ffe9db4eb9357e266500f",
+    measurementId: "G-BKQ86SCMT8"
+  };
+
+  // Initialisation de Firebase et Firestore
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const docRef = doc(db, "avffauteuils", "etat_cases");
+
+  // Sélectionne toutes les cases à cocher de la page
+  const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+
+  // 1. Sauvegarder dans Firebase à chaque clic sur une case
+  checkboxes.forEach((checkbox, index) => {
+    // Utilise l'id de la case (ou son numéro d'ordre si elle n'a pas d'id)
+    const key = checkbox.id || `case_${index}`;
+
+    checkbox.addEventListener("change", () => {
+      setDoc(docRef, { [key]: checkbox.checked }, { merge: true });
+    });
+  });
+
+  // 2. Charger et synchroniser l'état des cases en temps réel pour tout le monde
+  onSnapshot(docRef, (docSnap) => {
+    if (docSnap.exists()) {
+      const data = docSnap.data();
+      checkboxes.forEach((checkbox, index) => {
+        const key = checkbox.id || `case_${index}`;
+        if (data[key] !== undefined) {
+          checkbox.checked = data[key];
+        }
+      });
+    }
+  });
+</script>
+
+    
 <body>
 
     <h2>Suivi des présences</h2>
