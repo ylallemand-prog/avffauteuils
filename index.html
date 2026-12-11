@@ -49,6 +49,18 @@
         tr:nth-child(even) td:first-child {
             background-color: #f5f5f5;
         }
+        /* Style de la ligne Total des présents figée en bas */
+        tfoot td {
+            background-color: #e9ecef !important;
+            font-weight: bold;
+            position: sticky;
+            bottom: 0;
+            z-index: 2;
+            border-top: 2px solid #999;
+        }
+        tfoot td:first-child {
+            z-index: 3;
+        }
         input[type="checkbox"] {
             transform: scale(1.2);
             cursor: pointer;
@@ -77,11 +89,16 @@
                 </tr>
             </thead>
             <tbody id="tableBody"></tbody>
+            <tfoot>
+                <tr id="totalRow">
+                    <td>Total des présents</td>
+                </tr>
+            </tfoot>
         </table>
     </div>
 
     <script type="module">
-      // 1. Génération automatique du tableau à partir de vos listes
+      // 1. Génération automatique du tableau et de la ligne Total
       const noms = [
         "Michèle AFFLATET BONHOMME",
         "Elina BARBE",
@@ -120,7 +137,6 @@
         "22_03_2027", "24_03_2027"
       ];
 
-      // Nettoie les accents et espaces pour créer un identifiant unique propre par case
       const nettoyer = (str) => str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]/g, "_");
 
       const tbody = document.getElementById("tableBody");
@@ -135,11 +151,29 @@
           const checkbox = document.createElement("input");
           checkbox.type = "checkbox";
           checkbox.name = `${nettoyer(nom)}_${date}`;
+          checkbox.dataset.date = date; // Permet de compter facilement par colonne
           td.appendChild(checkbox);
           tr.appendChild(td);
         });
         tbody.appendChild(tr);
       });
+
+      // Création des cellules de total pour chaque date
+      const totalRow = document.getElementById("totalRow");
+      dates.forEach((date) => {
+        const tdTotal = document.createElement("td");
+        tdTotal.id = `total_${date}`;
+        tdTotal.textContent = "0";
+        totalRow.appendChild(tdTotal);
+      });
+
+      // Fonction qui recalcule tous les totaux instantanément
+      function mettreAJourTotaux() {
+        dates.forEach((date) => {
+          const coches = document.querySelectorAll(`input[data-date="${date}"]:checked`).length;
+          document.getElementById(`total_${date}`).textContent = coches;
+        });
+      }
 
       // 2. Connexion et synchronisation en temps réel avec Firebase
       const cdn = ["https:/", ["www", "gstatic", "com"].join("."), "firebasejs", "13.5.0", ""].join("/");
@@ -165,6 +199,7 @@
       checkboxes.forEach((checkbox) => {
         const key = checkbox.name;
         checkbox.addEventListener("change", () => {
+          mettreAJourTotaux(); // Met à jour le total dès le clic
           setDoc(docRef, { [key]: checkbox.checked }, { merge: true })
             .catch((error) => console.error("Erreur sauvegarde :", error));
         });
@@ -179,6 +214,7 @@
               checkbox.checked = data[key];
             }
           });
+          mettreAJourTotaux(); // Met à jour le total quand un autre utilisateur coche une case
         }
       }, (error) => {
         console.error("Erreur lecture :", error);
