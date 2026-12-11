@@ -3,28 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tableau de présences</title>
+    <title>Tableau de présences 2027</title>
     <style>
         body {
             font-family: Arial, sans-serif;
             margin: 20px;
         }
+        .table-container {
+            overflow-x: auto;
+            max-width: 100%;
+            max-height: 80vh;
+            border: 1px solid #ccc;
+        }
         table {
             border-collapse: collapse;
             width: 100%;
-            max-width: 600px;
         }
         th, td {
             border: 1px solid #ccc;
-            padding: 10px;
+            padding: 10px 12px;
             text-align: center;
+            white-space: nowrap;
         }
         th {
             background-color: #f4f4f4;
+            position: sticky;
+            top: 0;
+            z-index: 2;
         }
         td:first-child, th:first-child {
             text-align: left;
             font-weight: bold;
+            position: sticky;
+            left: 0;
+            background-color: #fff;
+            z-index: 1;
+        }
+        th:first-child {
+            background-color: #f4f4f4;
+            z-index: 3;
+        }
+        tr:nth-child(even) td {
+            background-color: #fafafa;
+        }
+        tr:nth-child(even) td:first-child {
+            background-color: #f5f5f5;
         }
         input[type="checkbox"] {
             transform: scale(1.2);
@@ -34,54 +57,92 @@
 </head>
 <body>
 
-    <h2>Suivi des présences</h2>
+    <h2>Suivi des présences (Janvier - Mars 2027)</h2>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Nom</th>
-                <th>10/12/2026</th>
-                <th>11/12/2026</th>
-                <th>12/12/2026</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>Michèle AFFLATET BONHOMME</td>
-                <td><input type="checkbox" name="Michele_10_12"></td>
-                <td><input type="checkbox" name="Michele_11_12"></td>
-                <td><input type="checkbox" name="Michele_12_12"></td>
-            </tr>
-            <tr>
-            <td>Elina BARBE</td>
-                <td><input type="checkbox" name="Elina_10_12"></td>
-                <td><input type="checkbox" name="Elina_11_12"></td>
-                <td><input type="checkbox" name="Elina_12_12"></td>
-            </tr>
-            <tr>
-                <td>Véronique BELLET</td>
-                <td><input type="checkbox" name="Veronique_10_12"></td>
-                <td><input type="checkbox" name="Veronique_11_12"></td>
-                <td><input type="checkbox" name="Veronique_12_12"></td>
-            </tr>
-            <tr>
-                <td>Sylvie BERTRE</td>
-                <td><input type="checkbox" name="Sylvie_10_12"></td>
-                <td><input type="checkbox" name="Sylvie_11_12"></td>
-                <td><input type="checkbox" name="Sylvie_12_12"></td>
-            </tr> 
-            <tr>
-                <td>Brigitte BONNET BOUGRINE</td>
-                <td><input type="checkbox" name="Brigitte_10_12"></td>
-                <td><input type="checkbox" name="Brigitte_11_12"></td>
-                <td><input type="checkbox" name="Brigitte_12_12"></td>
-            </tr> 
-        </tbody>
-    </table>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>11/01/2027</th>
+                    <th>13/01/2027</th>
+                    <th>25/01/2027</th>
+                    <th>27/01/2027</th>
+                    <th>08/02/2027</th>
+                    <th>10/02/2027</th>
+                    <th>08/03/2027</th>
+                    <th>10/03/2027</th>
+                    <th>22/03/2027</th>
+                    <th>24/03/2027</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+    </div>
 
     <script type="module">
-      const cdn = ["https:/", ["www", "gstatic", "com"].join("."), "firebasejs", "13.5.0", ""].join("/");
+      // 1. Génération automatique du tableau à partir de vos listes
+      const noms = [
+        "Michèle AFFLATET BONHOMME",
+        "Elina BARBE",
+        "Véronique BELLET",
+        "Sylvie BERTRE",
+        "Brigitte BONNET BOUGRINE",
+        "Nelly CHEVILLOTTE",
+        "Pascale COUTURAUD",
+        "Jean-Luc COUTURAUD",
+        "Caroline FAUX",
+        "Marie-France FOURRIER",
+        "Isabelle GARRABOS",
+        "Marie Thérèse HERBERT",
+        "Pascale JOUBEAUX",
+        "Yves LALLEMAND",
+        "Evelyne LEFEBVRE",
+        "Lionel MEUNIER",
+        "Marie MORIN",
+        "Anne NGUYEN DUC",
+        "Martine NICAISE",
+        "Sophie OBERG",
+        "Isabelle OSINSKI",
+        "Dominique PONSIN",
+        "Véronique POTIER",
+        "Bruno POTIER",
+        "Rabéa RAFFIN",
+        "Cathy ROUSSEL LE BRETON",
+        "Christiane SIMEON",
+        "Dominique THIEBOT",
+        "Martine VERMUSO"
+      ];
 
+      const dates = [
+        "11_01_2027", "13_01_2027", "25_01_2027", "27_01_2027",
+        "08_02_2027", "10_02_2027", "08_03_2027", "10_03_2027",
+        "22_03_2027", "24_03_2027"
+      ];
+
+      // Nettoie les accents et espaces pour créer un identifiant unique propre par case
+      const nettoyer = (str) => str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]/g, "_");
+
+      const tbody = document.getElementById("tableBody");
+      noms.forEach((nom) => {
+        const tr = document.createElement("tr");
+        const tdNom = document.createElement("td");
+        tdNom.textContent = nom;
+        tr.appendChild(tdNom);
+
+        dates.forEach((date) => {
+          const td = document.createElement("td");
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.name = `${nettoyer(nom)}_${date}`;
+          td.appendChild(checkbox);
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+
+      // 2. Connexion et synchronisation en temps réel avec Firebase
+      const cdn = ["https:/", ["www", "gstatic", "com"].join("."), "firebasejs", "13.5.0", ""].join("/");
       const { initializeApp } = await import(cdn + "firebase-app.js");
       const { getFirestore, doc, setDoc, onSnapshot } = await import(cdn + "firebase-firestore.js");
 
@@ -97,16 +158,14 @@
 
       const app = initializeApp(firebaseConfig);
       const db = getFirestore(app);
-      const docRef = doc(db, "avffauteuils", "etat_cases");
+      const docRef = doc(db, "avffauteuils", "etat_cases_2027");
 
       const checkboxes = document.querySelectorAll('input[type="checkbox"]');
 
-      checkboxes.forEach((checkbox, index) => {
-        const key = checkbox.name || checkbox.id || `case_${index}`;
-
+      checkboxes.forEach((checkbox) => {
+        const key = checkbox.name;
         checkbox.addEventListener("change", () => {
           setDoc(docRef, { [key]: checkbox.checked }, { merge: true })
-            .then(() => console.log("Sauvegardé avec succès :", key, checkbox.checked))
             .catch((error) => console.error("Erreur sauvegarde :", error));
         });
       });
@@ -114,8 +173,8 @@
       onSnapshot(docRef, (docSnap) => {
         if (docSnap.exists()) {
           const data = docSnap.data();
-          checkboxes.forEach((checkbox, index) => {
-            const key = checkbox.name || checkbox.id || `case_${index}`;
+          checkboxes.forEach((checkbox) => {
+            const key = checkbox.name;
             if (data[key] !== undefined) {
               checkbox.checked = data[key];
             }
