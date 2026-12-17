@@ -147,11 +147,7 @@
         "Martine VERMUSO"
       ];
 
-        tdNom.addEventListener("click", () => {
-        document.getElementById("modalNom").textContent = nom;
-        document.getElementById("modalImg").src = `photos/${nettoyer(nom)}.jpg`;
-        document.getElementById("modalPhoto").style.display = "flex";
-        });
+
         
       const dates = [
         "11_01_2027", "13_01_2027", "25_01_2027", "27_01_2027",
@@ -165,6 +161,13 @@
       noms.forEach((nom) => {
         const tr = document.createElement("tr");
         const tdNom = document.createElement("td");
+          
+        tdNom.addEventListener("click", () => {
+        document.getElementById("modalNom").textContent = nom;
+        document.getElementById("modalImg").src = `photos/${nettoyer(nom)}.jpg`;
+        document.getElementById("modalPhoto").style.display = "flex";
+        });
+          
         tdNom.textContent = nom;
         tr.appendChild(tdNom);
 
