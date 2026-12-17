@@ -65,6 +65,12 @@
             transform: scale(1.2);
             cursor: pointer;
         }
+        td:first-child { cursor: pointer; color: #0056b3; }
+        td:first-child:hover { text-decoration: underline; }
+        #modalPhoto { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 10; justify-content: center; align-items: center; }
+        #modalContent { background: #fff; padding: 20px; border-radius: 8px; text-align: center; }
+        #modalImg { max-width: 280px; max-height: 280px; border-radius: 6px; margin-bottom: 10px; display: block; }
+
     </style>
 </head>
 <body>
@@ -97,7 +103,21 @@
         </table>
     </div>
 
+    <div id="modalPhoto" onclick="this.style.display='none'">
+        <div id="modalContent" onclick="event.stopPropagation()">
+        <h3 id="modalNom"></h3>
+        <img id="modalImg" src="" alt="Portrait" onerror="this.onerror=null; this.src='photos/default.jpg';">
+        <button onclick="document.getElementById('modalPhoto').style.display='none'">Fermer</button>
+        </div>
+    </div>
+
     <script type="module">
+        tdNom.addEventListener("click", () => {
+        document.getElementById("modalNom").textContent = nom;
+        document.getElementById("modalImg").src = `photos/${nettoyer(nom)}.jpg`;
+        document.getElementById("modalPhoto").style.display = "flex";
+        });
+
       // 1. Génération automatique du tableau et de la ligne Total
       const noms = [
         "Michèle AFFLATET BONHOMME",
