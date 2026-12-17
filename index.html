@@ -161,14 +161,15 @@
       noms.forEach((nom) => {
         const tr = document.createElement("tr");
         const tdNom = document.createElement("td");
-          
+     
+        tdNom.textContent = nom;
+
         tdNom.addEventListener("click", () => {
         document.getElementById("modalNom").textContent = nom;
         document.getElementById("modalImg").src = `photos/${nettoyer(nom)}.jpg`;
         document.getElementById("modalPhoto").style.display = "flex";
         });
           
-        tdNom.textContent = nom;
         tr.appendChild(tdNom);
 
         dates.forEach((date) => {
