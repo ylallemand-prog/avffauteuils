@@ -112,11 +112,7 @@
     </div>
 
     <script type="module">
-        tdNom.addEventListener("click", () => {
-        document.getElementById("modalNom").textContent = nom;
-        document.getElementById("modalImg").src = `photos/${nettoyer(nom)}.jpg`;
-        document.getElementById("modalPhoto").style.display = "flex";
-        });
+ 
 
       // 1. Génération automatique du tableau et de la ligne Total
       const noms = [
@@ -151,6 +147,12 @@
         "Martine VERMUSO"
       ];
 
+        tdNom.addEventListener("click", () => {
+        document.getElementById("modalNom").textContent = nom;
+        document.getElementById("modalImg").src = `photos/${nettoyer(nom)}.jpg`;
+        document.getElementById("modalPhoto").style.display = "flex";
+        });
+        
       const dates = [
         "11_01_2027", "13_01_2027", "25_01_2027", "27_01_2027",
         "08_02_2027", "10_02_2027", "08_03_2027", "10_03_2027",
